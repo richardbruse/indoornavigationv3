@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Indoor Navigation V3 – AprilTag & Sprachausgabe</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Indoor Navigation V3</h1>
+    <p class="subtitle">10×10 cm AprilTag-Erkennung (tag36h11) &amp; Sprachführung</p>
+  </header>
+
+  <main>
+    <div class="camera-container">
+      <video id="video" autoplay playsinline muted></video>
+      <canvas id="overlay"></canvas>
+      <div id="status-badge" class="badge">Bereit zum Starten</div>
+    </div>
+
+    <section class="info-card" aria-live="polite">
+      <div class="info-row">
+        <span class="label">Status:</span>
+        <strong id="detector-status">Bereit</strong>
+      </div>
+      <div class="info-row">
+        <span class="label">Erkannter Ort:</span>
+        <strong id="detected-location">Kein Tag im Blickfeld</strong>
+      </div>
+      <div class="info-row">
+        <span class="label">Geschätzte Entfernung:</span>
+        <strong id="detected-distance">–</strong>
+      </div>
+      <div class="info-row">
+        <span class="label">Tag-ID (36h11):</span>
+        <span id="detected-id">–</span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <button id="btn-start" type="button" class="btn primary">Navigation &amp; Sprache starten</button>
+      <button id="btn-repeat" type="button" class="btn secondary" disabled>Letzte Ansage wiederholen</button>
+      <a href="printable-tags.html" target="_blank" class="btn outline">10×10 cm Beispiel-Tags drucken</a>
+    </section>
+
+    <details class="calibration-box">
+      <summary>Kamera-Kalibrierung &amp; Einstellungen</summary>
+      <label for="tag-size-cm">Physische Tag-Kantenlänge (schwarzes Quadrat in cm):</label>
+      <input type="number" id="tag-size-cm" value="10.0" step="0.5" min="2" max="100" />
+      <label for="fov-deg">Horizontales Sichtfeld der Kamera (FOV in Grad):</label>
+      <input type="number" id="fov-deg" value="65" step="1" min="30" max="120" />
+      <label for="cooldown-sec">Wiederholungsintervall gleiche Ansage (Sekunden):</label>
+      <input type="number" id="cooldown-sec" value="5" step="1" min="1" max="30" />
+    </details>
+  </main>
+
+  <script src="apriltag-detector.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

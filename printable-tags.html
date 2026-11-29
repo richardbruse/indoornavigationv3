@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Druckbare 10x10 cm AprilTags (tag36h11) – Indoor Navigation V3</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      color: #000;
+      margin: 0;
+      padding: 0;
+    }
+    .print-header {
+      border-bottom: 2px solid #000;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .print-header h1 {
+      font-size: 16pt;
+      margin: 0;
+    }
+    .print-btn {
+      padding: 8px 14px;
+      font-size: 11pt;
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    @media print {
+      .print-btn { display: none; }
+    }
+    .tag-full-10cm {
+      width: 125mm;
+      height: 125mm;
+      display: block;
+      margin: 0 auto 4mm auto;
+      shape-rendering: crispEdges;
+    }
+    .single-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14mm;
+      align-items: center;
+    }
+    .tag-sheet-item {
+      border: 1px dashed #555;
+      padding: 6mm;
+      page-break-inside: avoid;
+      text-align: center;
+    }
+    .meta {
+      font-size: 10pt;
+      line-height: 1.35;
+    }
+    .meta strong {
+      font-size: 11.5pt;
+    }
+  </style>
+</head>
+<body>
+  <div class="print-header">
+    <div>
+      <h1>Indoor Navigation V3 – AprilTags (10 × 10 cm)</h1>
+      <small>Bitte beim Drucken <strong>100 % Skalierung (Tatsächliche Größe)</strong> wählen! Der schwarze Kern misst exakt 100 × 100 mm.</small>
+    </div>
+    <button class="print-btn" onclick="window.print()">Als PDF drucken</button>
+  </div>
+
+  <div id="tags-container" class="single-col"></div>
+
+  <script>
+    const TAG36H11_CODES = [
+      { id: 0, hex: "0xd7e00984b", place: "Haupteingang Foyer" },
+      { id: 1, hex: "0xdda77715c", place: "Aufzug und Treppenhaus Nord" },
+      { id: 2, hex: "0xe870955a4", place: "Konferenzraum Panorama" },
+      { id: 3, hex: "0xed41e3c78", place: "Cafeteria und Aufenthaltsbereich" },
+      { id: 4, hex: "0xf7f1c9a2e", place: "Sekretariat und Information" },
+      { id: 5, hex: "0xfb84d60f9", place: "Notausgang West" }
+    ];
+
+    function createAprilTagSVG(bigIntCode) {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", "0 0 10 10");
+      svg.setAttribute("class", "tag-full-10cm");
+
+      const bg = document.createElementNS(svgNS, "rect");
+      bg.setAttribute("x", 0);
+      bg.setAttribute("y", 0);
+      bg.setAttribute("width", 10);
+      bg.setAttribute("height", 10);
+      bg.setAttribute("fill", "#ffffff");
+      svg.appendChild(bg);
+
+      const border = document.createElementNS(svgNS, "rect");
+      border.setAttribute("x", 1);
+      border.setAttribute("y", 1);
+      border.setAttribute("width", 8);
+      border.setAttribute("height", 8);
+      border.setAttribute("fill", "#000000");
+      svg.appendChild(border);
+
+      for (let row = 0; row < 6; row++) {
+        for (let col = 0; col < 6; col++) {
+          const bitIdx = BigInt(35 - (row * 6 + col));
+          const isWhite = ((bigIntCode >> bitIdx) & 1n) === 1n;
+          if (isWhite) {
+            const cell = document.createElementNS(svgNS, "rect");
+            cell.setAttribute("x", 2 + col);
+            cell.setAttribute("y", 2 + row);
+            cell.setAttribute("width", 1);
+            cell.setAttribute("height", 1);
+            cell.setAttribute("fill", "#ffffff");
+            svg.appendChild(cell);
+          }
+        }
+      }
+      return svg;
+    }
+
+    const container = document.getElementById("tags-container");
+    TAG36H11_CODES.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "tag-sheet-item";
+      card.appendChild(createAprilTagSVG(BigInt(item.hex)));
+
+      const meta = document.createElement("div");
+      meta.className = "meta";
+      meta.innerHTML = `<strong>ID ${item.id} – ${item.place}</strong><br/>Familie: tag36h11 | Schwarzer Rahmen: 100 × 100 mm`;
+      card.appendChild(meta);
+
+      container.appendChild(card);
+    });
+  </script>
+</body>
+</html>

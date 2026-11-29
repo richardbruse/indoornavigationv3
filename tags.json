@@ -1,0 +1,26 @@
+{
+  "0": {
+    "name": "Haupteingang Foyer",
+    "hint": "Geradeaus geht es zum Empfang."
+  },
+  "1": {
+    "name": "Aufzug und Treppenhaus Nord",
+    "hint": "Links befinden sich die barrierefreien Toiletten."
+  },
+  "2": {
+    "name": "Konferenzraum Panorama",
+    "hint": "Eingang auf der rechten Seite."
+  },
+  "3": {
+    "name": "Cafeteria und Aufenthaltsbereich",
+    "hint": "Sitzplätze befinden sich im hinteren Bereich."
+  },
+  "4": {
+    "name": "Sekretariat und Information",
+    "hint": "Schalter direkt voraus."
+  },
+  "5": {
+    "name": "Notausgang West",
+    "hint": "Fluchtweg freihalten."
+  }
+}
